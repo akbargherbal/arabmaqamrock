@@ -1,0 +1,26 @@
+{
+  "base_dir": "..",
+  "defaults": {
+    "repeat": 4,
+    "lora": "a015",
+    "cot": "off",
+    "quantile": 0.95,
+    "guidance_scale": 1.5,
+    "lora_ar_scale": 0.75,
+    "lora_nar_scale": 1.0,
+    "trigger": true,
+    "style": "classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Kurd (Phrygian Mode), mood: Dark, Tense, Relentless.",
+    "lyrics": "[Intro | single clean guitar | close-mic'd, plate reverb, short decay]\nوَلَّى وَقَدْ أَلْجَمَ الْخَطِّيُّ مَنْطِقَهُ\nبِسَكْتَةٍ تَحْتَهَا الْأَحْشَاءُ فِي صَخَبِ...\n\n[Verse 1 | urgent dark vocals | heavy distorted guitar and pounding rhythm]\nوَلَّى وَقَدْ أَلْجَمَ الْخَطِّيُّ مَنْطِقَهُ\nبِسَكْتَةٍ تَحْتَهَا الْأَحْشَاءُ فِي صَخَبِ...\nأَحْذَى قَرَابِينُهُ صَرْفَ الرَّدَى وَمَضَى\nيَحْتَثُّ أَنْجَى مَطَايَاهُ مِنَ الْهَرَبِ...\nمُوَكِّلاً بِيَفَاعِ الْأَرْضِ يُشْرِفُهُ\nمِنْ خِفَّةِ الْخَوْفِ لَا مِنْ خِفَّةِ الطَّرَبِ...\nإِنْ يَعْدُ مِنْ حَرِّهَا عَدْوَ الظَّلِيمِ فَقَدْ\nأَوْسَعْتَ جَاحِمَهَا مِنْ كَثْرَةِ الْحَطَبِ...\n\n[Chorus | aggressive resonant vocals | full heavy band and orchestral swell — Kurd]\nتِسْعُونَ أَلْفاً كَآسَادِ الشَّرَى نَضِجَتْ\nجُلُودُهُمْ قَبْلَ نُضْجِ التِّينِ وَالْعِنَبِ...\nيَا رُبَّ حَوْبَاءَ لَمَّا اجْتُثَّ دَابِرُهُمْ\nطَابَتْ وَلَوْ ضُمِّخَتْ بِالْمِسْكِ لَمْ تَطِبِ...\n\n[Verse 2]\nوَمُغْضَبٍ رَجَعَتْ بِيضُ السُّيُوفِ بِهِ\nحَيَّ الرِّضَا مِنْ رَدَاهُمْ مَيِّتَ الْغَضَبِ...\nوَالْحَرْبُ قَائِمَةٌ فِي مَأْزِقٍ لَجِجٍ\nتَجْثُو الْقِيَامُ بِهِ صُغْراً عَلَى الرُّكَبِ...\n\n[Chorus]\nتِسْعُونَ أَلْفاً كَآسَادِ الشَّرَى نَضِجَتْ\nجُلُودُهُمْ قَبْلَ نُضْجِ التِّينِ وَالْعِنَبِ...\nيَا رُبَّ حَوْبَاءَ لَمَّا اجْتُثَّ دَابِرُهُمْ\nطَابَتْ وَلَوْ ضُمِّخَتْ بِالْمِسْكِ لَمْ تَطِبِ...\n\n[Outro | deep male vocals | clean electric guitar]\nوَالْحَرْبُ قَائِمَةٌ فِي مَأْزِقٍ لَجِجٍ\nتَجْثُو الْقِيَامُ بِهِ صُغْراً عَلَى الرُّكَبِ..."
+  },
+  "loras": {
+    "a015": {
+      "ar": "loras/blend/a0.15/v3instr_a0.15_ar.safetensors",
+      "nar": "loras/blend/a0.15/v3instr_a0.15_nar.safetensors"
+    }
+  },
+  "songs": [
+    {
+      "name": "kurd_abu_tammam_walla_a015_c15_ar075"
+    }
+  ]
+}
