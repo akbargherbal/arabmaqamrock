@@ -1,0 +1,82 @@
+X:1
+T:
+M:2/4
+L:1/16
+Q:1/4=72
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Dm
+% intro
+V: Vocal
+"D"A2A2B2A2|"D"G3^FG2A2|"Eb"B2A2G2^F2|"Eb"G^FG2_E2z2|
+"Gm"A2B2A4|"Gm"G2^F2G^F_E2|"A"D2_E2^F4|"A"G^FA4z2|
+V: Ins
+D,2A,2D2^F2|_E,2A,2_E2^F2|A,2D2_E2D2|z6_E2|
+Z3|z6_E2|
+% verse
+V: Vocal
+"D"A2A2B2A2|"D"A2BAG2^F2|"Eb"G2^F2G2A2|"Eb"G2^FG_E2z2|
+"Gm"A2B2c4|"Gm"c2B2A2B2|"A"A2G2^F4|"A"^FGA4z2|
+"Cm"D2_E2^F4|"Cm"G2A2G2^F2|"Bb"_E2^F2G2A2|"Bb"B2AG3z2|
+"D"A2B2A2G2|"D"ABc2B2A2|"Eb"B2c2d2c2|"Eb"B2GA3z2|
+"Gm"c2B2A4|"Gm"G2^F2G2A2|"A"B2A2G2^F2|"A"G^F_E4z2|
+"Cm"A2A2c4|"Cm"c2B2A2B2|"Bb"A2G2^F2G2|"Bb"^FGA4z2|
+"D"A2B2c4|"D"d2c2B2c2|"Eb"d2_e2d2c2|"Eb"B2AG3z2|
+"Gm"c2d2c2B2|"Gm"A2B2A2G2|"A"^F2G2A2B2|"A"G^FA4z2|
+V: Ins
+Z4|
+Z3|z6_E2|
+Z4|
+Z3|z6_E2|
+Z4|
+Z3|z6_E2|
+Z4|
+Z3|z6_E2|
+% chorus
+V: Vocal
+"D"A2d2d2_e2|"D"^f2_e2d2c2|"Eb"B2c2d2_e2|"Eb"^f2g^f_e2z2|
+"Gm"_e2^f2g2^f2|"Gm"_e2d2c2B2|"A"A2B2c2d2|"A"c2BA3z2|
+"Cm"d2_e2^f2g2|"Cm"a2g2^f2_e2|"Bb"^f2g2a2b2|"Bb"a2g^fg2z2|
+"D"b2a2g4|"D"^f2_e2d2c2|"Eb"B2A2G4|"Eb"c2_ed3z2|
+V: Ins
+Z2|D,2D,2_E,2D,2|z6A2|
+Z3|z6A2|
+Z2|D,2D,2_E,2D,2|z6A2|
+Z3|z6A2|
+% verse
+V: Vocal
+"D"A2d2d4|"D"_e2d2c2B2|"Eb"A2B2c4|"Eb"G^F_E4z2|
+"Gm"c2d2_e4|"Gm"^f2_e2d2c2|"A"B2c2d4|"A"cBA4z2|
+"Cm"A2A2B2c2|"Cm"d2c2B2A2|"Bb"BAG2^F2G2|"Bb"A2BG3z2|
+"D"^F2G2A4|"D"B2A2B2c2|"Eb"d2c2B2A2|"Eb"G^FA4z2|
+"Gm"B2A2G4|"Gm"^F2G2A2G2|"A"^F2_E2^F2G2|"A"^FG_E4z2|
+"Cm"A2B2c4|"Cm"d2_e2d2c2|"Bb"B2c2d4|"Bb"B2cA3z2|
+"D"A2G2^F4|"D"G2A2B2A2|"Eb"G2^F2_E2^F2|"Eb"G2^FG3z2|
+"Gm"B2A2c4|"Gm"d2c2d2_e2|"A"^f2_e2d2c2|"A"cBA4z2|
+V: Ins
+Z4|
+Z3|z6_E2|
+Z4|
+Z3|z6_E2|
+Z4|
+Z3|z6_E2|
+Z4|
+Z3|z6_E2|
+% chorus
+V: Vocal
+"D"A2d2_e2^f2|"D"g2^f2_e2d2|"Eb"c2d2_e2^f2|"Eb"g2^f_e_e2z2|
+"Gm"_e2^f2g2a2|"Gm"b2a2g2^f2|"A"_e2d2c2B2|"A"c2BA3z2|
+"Cm"d2^f2a2c'2|"Cm"d'2c'2b2a2|"Bb"b2a2g2^f2|"Bb"g^f_e4z2|
+"D"c'2b2a4|"D"g2^f2_e2d2|"Eb"c2B2A4|"Eb"^F_ED4z2|
+V: Ins
+Z2|D,2D,2_E,2D,2|z6A2|
+Z3|z6A2|
+Z2|D,2D,2_E,2D,2|z6A2|
+Z3|z6A2|
+% outro
+V: Vocal
+"D"A2G2^F4|"D"G2^F2_E2^F2|"Eb"G2A2G2^F2|"Eb"G^F_E4z2|
+"Gm"^F2G2A4|"Gm"G2^F2_E2^F2|"A"_E2D2_E2^F2|"Dm"^F_ED4z2|
+V: Ins
+D,2A,2D2A,2|Z3|
+D,2A,2D2A,2|Z2|z6D2|
