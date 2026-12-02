@@ -1,0 +1,37 @@
+{
+  "base_dir": "..",
+  "scores": {
+    "run1": "scores/llm_score_writer/hijaz_claude_amin/run1_nochords.abc",
+    "run2": "scores/llm_score_writer/hijaz_claude_amin/run2_nochords.abc"
+  },
+  "defaults": {
+    "repeat": 1,
+    "lora": "a015",
+    "cot": "melody",
+    "quantile": 0.95,
+    "guidance_scale": 1.5,
+    "lora_ar_scale": 0.75,
+    "lora_nar_scale": 1.0,
+    "trigger": true
+  },
+  "loras": {
+    "a015": {
+      "ar": "loras/blend/a0.15/v3instr_a0.15_ar.safetensors",
+      "nar": "loras/blend/a0.15/v3instr_a0.15_nar.safetensors"
+    }
+  },
+  "songs": [
+    {
+      "name": "hijaz_claude_amin_05_run1",
+      "style": "arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Hijaz, Phrygian Dominant, mood: \"grief, elegy, heartache, loss\"",
+      "lyrics": "///***///\n[Intro | single clean guitar | close-mic'd, plate reverb, short decay]\nأَمِنَ الْمَنُونِ وَرَيْبِهَا تَتَوَجَّعُ\nوالدَّهْرُ لَيْسَ بِمُعْتِبٍ مَنْ يَجْزَعُ...\n\n[Verse 1 | mournful resonant vocals | muted rhythmic guitars and steady bass]\nأَمِنَ الْمَنُونِ وَرَيْبِهَا تَتَوَجَّعُ\nوالدَّهْرُ لَيْسَ بِمُعْتِبٍ مَنْ يَجْزَعُ...\nقَالَتْ أُمَيْمَةُ مَا لِجِسْمِكَ شَابِحًا\nمُنْذُ ابْتَذَلْتَ وَمِثْلُ مَالِكَ يَنْفَعُ...\nأَمْ مَا لِجَنْبِكَ لَا يُلَائِمُ مَضْجَعًا\nإِلَّا أَقَضَّ عَلَيْكَ ذَاكَ الْمَضْجَعُ...\nفَأَجَبْتُهَا أَنْ مَا لِجِسْمِيَ أَنَّهُ\nأَوْدَى بَنِيَّ مِنَ الْبِلَادِ فَوَدَّعُوا...\n\n[Chorus | sorrowful soaring vocals | full orchestral swell — Hijaz]\nوَلَقَدْ حَرِصْتُ بِأَنْ أُدَافِعَ عَنْهُمُ\nفَإِذَا الْمَنِيَّةُ أَقْبَلَتْ لَا تُدْفَعُ...\nوَإِذَا الْمَنِيَّةُ أَنْشَبَتْ أَظْفَارَهَا\nأَلْفَيْتَ كُلَّ تَمِيمَةٍ لَا تَنْفَعُ...\n\n[Verse 2]\nأَوْدَى بَنِيَّ وَأَعْقَبُونِي غُصَّةً\nبَعْدَ الرُّقَادِ وَعَبْرَةً لَا تُقْلِعُ...\nسَبَقُوا هَوَيَّ وَأَعْنَقُوا لِهَوَاهُمُ\nفُتُخُرِّمُوا وَلِكُلِّ جَنْبٍ مَصْرَعُ...\nفَغَبَرْتُ بَعْدَهُمُ بِعَيْشٍ نَاصِبٍ\nوَإِخَالُ أَنِّي لَاحِقٌ مُسْتَتْبَعُ...\nفَالْعَيْنُ بَعْدَهُمُ كَأَنَّ حِدَاقَهَا\nسُمِلَتْ بِشَوْكٍ فَهِيَ عَوْرٌ تَدْمَعُ...\n\n[Chorus]\nوَلَقَدْ حَرِصْتُ بِأَنْ أُدَافِعَ عَنْهُمُ\nفَإِذَا الْمَنِيَّةُ أَقْبَلَتْ لَا تُدْفَعُ...\nوَإِذَا الْمَنِيَّةُ أَنْشَبَتْ أَظْفَارَهَا\nأَلْفَيْتَ كُلَّ تَمِيمَةٍ لَا تَنْفَعُ...\n\n[Outro | deep male vocals | clean electric guitar]\nفَالْعَيْنُ بَعْدَهُمُ كَأَنَّ حِدَاقَهَا\nسُمِلَتْ بِشَوْكٍ فَهِيَ عَوْرٌ تَدْمَعُ...\n\n[End]",
+      "score": "run1"
+    },
+    {
+      "name": "hijaz_claude_amin_05_run2",
+      "style": "arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Hijaz, Phrygian Dominant, mood: \"grief, elegy, heartache, loss\"",
+      "lyrics": "///***///\n[Intro | single clean guitar | close-mic'd, plate reverb, short decay]\nأَمِنَ الْمَنُونِ وَرَيْبِهَا تَتَوَجَّعُ\nوالدَّهْرُ لَيْسَ بِمُعْتِبٍ مَنْ يَجْزَعُ...\n\n[Verse 1 | mournful resonant vocals | muted rhythmic guitars and steady bass]\nأَمِنَ الْمَنُونِ وَرَيْبِهَا تَتَوَجَّعُ\nوالدَّهْرُ لَيْسَ بِمُعْتِبٍ مَنْ يَجْزَعُ...\nقَالَتْ أُمَيْمَةُ مَا لِجِسْمِكَ شَابِحًا\nمُنْذُ ابْتَذَلْتَ وَمِثْلُ مَالِكَ يَنْفَعُ...\nأَمْ مَا لِجَنْبِكَ لَا يُلَائِمُ مَضْجَعًا\nإِلَّا أَقَضَّ عَلَيْكَ ذَاكَ الْمَضْجَعُ...\nفَأَجَبْتُهَا أَنْ مَا لِجِسْمِيَ أَنَّهُ\nأَوْدَى بَنِيَّ مِنَ الْبِلَادِ فَوَدَّعُوا...\n\n[Chorus | sorrowful soaring vocals | full orchestral swell — Hijaz]\nوَلَقَدْ حَرِصْتُ بِأَنْ أُدَافِعَ عَنْهُمُ\nفَإِذَا الْمَنِيَّةُ أَقْبَلَتْ لَا تُدْفَعُ...\nوَإِذَا الْمَنِيَّةُ أَنْشَبَتْ أَظْفَارَهَا\nأَلْفَيْتَ كُلَّ تَمِيمَةٍ لَا تَنْفَعُ...\n\n[Verse 2]\nأَوْدَى بَنِيَّ وَأَعْقَبُونِي غُصَّةً\nبَعْدَ الرُّقَادِ وَعَبْرَةً لَا تُقْلِعُ...\nسَبَقُوا هَوَيَّ وَأَعْنَقُوا لِهَوَاهُمُ\nفُتُخُرِّمُوا وَلِكُلِّ جَنْبٍ مَصْرَعُ...\nفَغَبَرْتُ بَعْدَهُمُ بِعَيْشٍ نَاصِبٍ\nوَإِخَالُ أَنِّي لَاحِقٌ مُسْتَتْبَعُ...\nفَالْعَيْنُ بَعْدَهُمُ كَأَنَّ حِدَاقَهَا\nسُمِلَتْ بِشَوْكٍ فَهِيَ عَوْرٌ تَدْمَعُ...\n\n[Chorus]\nوَلَقَدْ حَرِصْتُ بِأَنْ أُدَافِعَ عَنْهُمُ\nفَإِذَا الْمَنِيَّةُ أَقْبَلَتْ لَا تُدْفَعُ...\nوَإِذَا الْمَنِيَّةُ أَنْشَبَتْ أَظْفَارَهَا\nأَلْفَيْتَ كُلَّ تَمِيمَةٍ لَا تَنْفَعُ...\n\n[Outro | deep male vocals | clean electric guitar]\nفَالْعَيْنُ بَعْدَهُمُ كَأَنَّ حِدَاقَهَا\nسُمِلَتْ بِشَوْكٍ فَهِيَ عَوْرٌ تَدْمَعُ...\n\n[End]",
+      "score": "run2"
+    }
+  ]
+}
