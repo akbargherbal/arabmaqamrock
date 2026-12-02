@@ -7,7 +7,7 @@
     "run4": "scores/llm_score_writer/hijaz_claude_amin/DS_04_song.abc"
   },
   "defaults": {
-    "repeat": 1,
+    "repeat": 2,
     "lora": "a015",
     "cot": "melody",
     "quantile": 0.95,
