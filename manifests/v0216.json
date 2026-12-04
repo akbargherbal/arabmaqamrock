@@ -1,0 +1,44 @@
+{
+  "base_dir": "..",
+  "scores": {
+    "ajam_oc": "scores/llm_score_writer/v0216/04_song_ajam_oc.abc",
+    "kurd_agy": "scores/llm_score_writer/v0216/04_song_kurd_agy.abc",
+    "kurd_oc": "scores/llm_score_writer/v0216/04_song_kurd_oc.abc"
+  },
+  "defaults": {
+    "repeat": 2,
+    "lora": "a015",
+    "cot": "melody",
+    "quantile": 0.95,
+    "guidance_scale": 1.5,
+    "lora_ar_scale": 0.75,
+    "lora_nar_scale": 1.0,
+    "trigger": true
+  },
+  "loras": {
+    "a015": {
+      "ar": "loras/blend/a0.15/v3instr_a0.15_ar.safetensors",
+      "nar": "loras/blend/a0.15/v3instr_a0.15_nar.safetensors"
+    }
+  },
+  "songs": [
+    {
+      "name": "v0216_ajam_oc",
+      "style": "arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Ajam, Major Scale (Ionian), mood: \"glorious, epic, noble\"",
+      "lyrics": "///***///\n[Intro | single clean guitar | close-mic'd, plate reverb, short decay]\nثُمَّ حُجْرًا أَعْنِي ابْنَ أُمِّ قَطَامٍ\nوَلَهُ فَارِسِيَّةٌ خَضْرَاءُ...\n\n[Verse 1 | heroic authoritative vocals | muted rhythmic guitars and steady bass]\nثُمَّ حُجْرًا أَعْنِي ابْنَ أُمِّ قَطَامٍ\nوَلَهُ فَارِسِيَّةٌ خَضْرَاءُ...\nأَسَدٌ فِي الِّقَاءِ وَرْدٌ هَمُوسٌ\nوَرَبِيعٌ إِنْ شَنَّعَتْ غَبْرَاءُ...\nفَجَبَهْنَاهُمُ بِطَعْنٍ كَمَا تُنْهَزُ\nعَنْ جَمَّةِ الطَّوِيِّ الدِّلَاءُ...\nوَفَكَكْنَا غُلَّ امْرِئِ الْقَيْسِ عَنْهُ\nبَعْدَمَا طَالَ حَبْسُهُ وَالْعَنَاءُ...\n\n[Chorus | triumphant soaring vocals | full orchestral build and guitar swell — Ajam]\nوَأَقَدْنَاهُ رُبَّ غَسَّانَ بِالْمُنْذِرِ\nكَرْهًا إِذْ لَا تُكَالُ الدِّمَاءُ...\nوَأَتَيْنَاهُمْ بِتِسْعَةِ أَمْلَاكٍ\nكِرَامٍ أَسْلَابُهُمْ أَغْلَاءُ...\n\n[Verse 2]\nوَمَعَ الْجَوْنِ جَوْنِ آلِ بَنِي الْأَوْسِ\nعَنُودٌ كَأَنَّهَا دَفْوَاءُ...\nمَا جَزِعْنَا تَحْتَ الْعَجَاجَةِ إِذْ وَلَّتْ\nبِأَقْفَائِهَا وَحَرَّ الصِّلَاءُ...\nوَوَلَدْنَا عَمْرَ بْنَ أُمِّ أُنَاسٍ\nمِنْ قَرِيبٍ لَمَّا أَتَانَا الْحِبَاءُ...\nمِثْلُهَا يُخْرِجُ النَّصِيحَةَ لِلْقَوْمِ\nفَلَاةٌ مِنْ دُونِهَا أَفْلَاءُ...\n\n[Chorus]\nوَأَقَدْنَاهُ رُبَّ غَسَّانَ بِالْمُنْذِرِ\nكَرْهًا إِذْ لَا تُكَالُ الدِّمَاءُ...\nوَأَتَيْنَاهُمْ بِتِسْعَةِ أَمْلَاكٍ\nكِرَامٍ أَسْلَابُهُمْ أَغْلَاءُ...\n\n[Outro | deep male vocals | clean electric guitar]\nمِثْلُهَا يُخْرِجُ النَّصِيحَةَ لِلْقَوْمِ\nفَلَاةٌ مِنْ دُونِهَا أَفْلَاءُ...\n[End]",
+      "score": "run1"
+    },
+    {
+      "name": "v0216_kurd_agy",
+      "style": "arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Kurd (\u0016Phrygian Mode), mood: \"somber, torment, night dread\"",
+      "lyrics": "///***///\n[Intro | single clean guitar | close-mic'd, plate reverb, short decay]\nاعْتَضْتُ مِنْ وَجْهِ خِلِّي بَعْدَ فُرْقَتِهِ كَأْسًا\nيُجَرَّعُ مِنْهَا مَا أُجَرَّعُهُ...\n\n[Verse 1 | dark brooding vocals | muted rhythmic guitars and heavy bass]\nاعْتَضْتُ مِنْ وَجْهِ خِلِّي بَعْدَ فُرْقَتِهِ كَأْسًا\nيُجَرَّعُ مِنْهَا مَا أُجَرَّعُهُ...\nكَمْ قَائِلٍ لِي ذُقْتَ الْبَيْنَ قُلْتُ لَهُ\nالذَّنْبُ وَاللَّهِ ذَنْبِي لَسْتُ أَدْفَعُهُ...\nأَلَا أَقَمْتَ فَكَانَ الرُّشْدُ أَجْمَعُهُ\nلَوْ أَنَّنِي يَوْمَ بَانَ الرُّشْدُ أَتْبَعُهُ...\nلَوْ أَنَّنِي لَمْ تَقَعْ عَيْنِي عَلَى بَلَدٍ\nفِي سَفْرَتِي هَذِهِ إِلَّا وَأَقْطَعُهُ...\nإِنِّي لَأَقْطَعُ أَيَّامِي وَأُنْفِدُهَا\nبِحَسْرَةٍ مِنْهُ فِي قَلْبِي تُقَطِّعُهُ...\n\n[Chorus | anguished powerful vocals | heavy orchestral swell and distorted guitars — Kurd]\nمَا كُنْتُ أَحْسَبُ أَنَّ الدَّهْرَ يَفْجَعُنِي بِهِ\nوَلَا أَنَّ بِي الْأَيَّامَ تَفْجَعُهُ...\n\n[Verse 2]\nبِمَنْ إِذَا هَجَعَ النُّوَّامُ بِتُّ لَهُ\nبِلَوْعَةٍ مِنْهُ لَيْلِي لَسْتُ أَهْجَعُهُ...\nلَا يَطْمَئِنُّ لِجَنْبِي مَضْجَعٌ وَكَذَا\nلَا يَطْمَئِنُّ لَهُ مُذْ بِنْتُ مَضْجَعُهُ...\nحَتَّى جَرَى الْبَيْنُ فِيمَا بَيْنَنَا بِيَدٍ عَسْرَاءَ\nتَمْنَعُنِي حَظِّي وَتَمْنَعُهُ...\nقَدْ كُنْتُ مِنْ رَيْبِ دَهْرِي جَازِعًا فَرِقًا\nفَلَمْ أُوَقَّ الَّذِي قَدْ كُنْتُ أَجْزَعُهُ...\n\n[Chorus]\nمَا كُنْتُ أَحْسَبُ أَنَّ الدَّهْرَ يَفْجَعُنِي بِهِ\nوَلَا أَنَّ بِي الْأَيَّامَ تَفْجَعُهُ...\n\n[Outro | deep male vocals | clean electric guitar]\nقَدْ كُنْتُ مِنْ رَيْبِ دَهْرِي جَازِعًا فَرِقًا\nفَلَمْ أُوَقَّ الَّذِي قَدْ كُنْتُ أَجْزَعُهُ...\n\n[End]",
+      "score": "run2"
+    },
+    {
+      "name": "v0216_kurd_oc",
+      "style": "arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Kurd (\u0016Phrygian Mode), mood: \"somber, torment, night dread\"",
+      "lyrics": "///***///\n[Intro | single clean guitar | close-mic'd, plate reverb, short decay]\nاعْتَضْتُ مِنْ وَجْهِ خِلِّي بَعْدَ فُرْقَتِهِ كَأْسًا\nيُجَرَّعُ مِنْهَا مَا أُجَرَّعُهُ...\n\n[Verse 1 | dark brooding vocals | muted rhythmic guitars and heavy bass]\nاعْتَضْتُ مِنْ وَجْهِ خِلِّي بَعْدَ فُرْقَتِهِ كَأْسًا\nيُجَرَّعُ مِنْهَا مَا أُجَرَّعُهُ...\nكَمْ قَائِلٍ لِي ذُقْتَ الْبَيْنَ قُلْتُ لَهُ\nالذَّنْبُ وَاللَّهِ ذَنْبِي لَسْتُ أَدْفَعُهُ...\nأَلَا أَقَمْتَ فَكَانَ الرُّشْدُ أَجْمَعُهُ\nلَوْ أَنَّنِي يَوْمَ بَانَ الرُّشْدُ أَتْبَعُهُ...\nلَوْ أَنَّنِي لَمْ تَقَعْ عَيْنِي عَلَى بَلَدٍ\nفِي سَفْرَتِي هَذِهِ إِلَّا وَأَقْطَعُهُ...\nإِنِّي لَأَقْطَعُ أَيَّامِي وَأُنْفِدُهَا\nبِحَسْرَةٍ مِنْهُ فِي قَلْبِي تُقَطِّعُهُ...\n\n[Chorus | anguished powerful vocals | heavy orchestral swell and distorted guitars — Kurd]\nمَا كُنْتُ أَحْسَبُ أَنَّ الدَّهْرَ يَفْجَعُنِي بِهِ\nوَلَا أَنَّ بِي الْأَيَّامَ تَفْجَعُهُ...\n\n[Verse 2]\nبِمَنْ إِذَا هَجَعَ النُّوَّامُ بِتُّ لَهُ\nبِلَوْعَةٍ مِنْهُ لَيْلِي لَسْتُ أَهْجَعُهُ...\nلَا يَطْمَئِنُّ لِجَنْبِي مَضْجَعٌ وَكَذَا\nلَا يَطْمَئِنُّ لَهُ مُذْ بِنْتُ مَضْجَعُهُ...\nحَتَّى جَرَى الْبَيْنُ فِيمَا بَيْنَنَا بِيَدٍ عَسْرَاءَ\nتَمْنَعُنِي حَظِّي وَتَمْنَعُهُ...\nقَدْ كُنْتُ مِنْ رَيْبِ دَهْرِي جَازِعًا فَرِقًا\nفَلَمْ أُوَقَّ الَّذِي قَدْ كُنْتُ أَجْزَعُهُ...\n\n[Chorus]\nمَا كُنْتُ أَحْسَبُ أَنَّ الدَّهْرَ يَفْجَعُنِي بِهِ\nوَلَا أَنَّ بِي الْأَيَّامَ تَفْجَعُهُ...\n\n[Outro | deep male vocals | clean electric guitar]\nقَدْ كُنْتُ مِنْ رَيْبِ دَهْرِي جَازِعًا فَرِقًا\nفَلَمْ أُوَقَّ الَّذِي قَدْ كُنْتُ أَجْزَعُهُ...\n\n[End]",
+      "score": "run2"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+X:1
+T:
+M:2/4
+L:1/16
+Q:1/4=61
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Dm
+% intro
+V: Vocal
+"Dm"z8|"Dm"z8|"Eb"z8|"Eb"z8|
+"Gm"z8|"Gm"z8|"C"z8|"C"z8|
+"Bb"_EDD2_E2D2|"Bb"F2_E2D2D2|"F"D2_EFG2F2|"F"F2_E2D_Ez2|
+"Dm"BAG2F4|"Dm"_E2D2D4|"Eb"D3_E2F3|"Eb"GF_EDz4|
+V: Ins
+D2_E2D2C2|D2_E2D2_E2|F2G2F2_E2|F2_E2D2C2|
+D_ED_ED2C2|d2_e2d2c2|A2G2F2_E2|D2_E2D4|
+Z4|
+Z4|
+% verse
+V: Vocal
+"Dm"_ED_E2D2_E2|"Dm"F3_E2D2D|"Eb"D2D3_E2F|"Eb"GF2_E2_Ez2|
+"Gm"BAG2F4|"Gm"_ED3D4|"C"D2_E4F2|"C"G2FAz4|
+"Bb"BA2G2F3|"Bb"F2G2A3B|"F"AB2A2G3|"F"F_E2Gz4|
+"Dm"AGF2_E4|"Dm"D2_EF2_E3|"Eb"D3D3D2|"Eb"_EDBAz4|
+"Gm"z2_ED_E2F2|"Gm"GF3_E2D2|"C"D3D_E2F2|"C"G2F_Ez4|
+"Bb"GF2G2A3|"Bb"BAG4F2|"F"G2ABc4|"F"BG2Az4|
+"Dm"_ED_E2D4|"Dm"F_E2DD4|"Eb"D_EF2G4|"Eb"AGF_Ez4|
+"Gm"BAG2F4|"Gm"_E3F3GA|"C"BAG3F3|"C"_E2DAz4|
+"Bb"_EDD2_E4|"Bb"F2G3F_E2|"F"D3_E2F_E2|"F"D_E2Gz4|
+"Dm"AGF2_E4|"Dm"DD3D3_E|"Eb"F2_ED3D2|"Eb"_E2D2_EDz2|
+V: Ins
+Z3|A4G4|
+Z3|A4c4|
+Z4|
+Z3|A4G4|
+Z4|
+Z3|A4c4|
+Z4|
+Z3|A4G4|
+Z4|
+Z3|D4_E4|
+% chorus
+V: Vocal
+"Dm"cd_e2d2c2|"Dm"f2_edd2_e2|"Eb"g2f2_e2d2|"Eb"_e2dA2Az2|
+"Gm"dcd2_e4|"Gm"f3g2f2_e|"C"d4c2A2|"C"_ed2cd2z2|
+V: Ins
+Z4|
+Z3|A4c4|
+% verse
+V: Vocal
+"Dm"z2BAG2F2|"Dm"_E2D3D2D|"Eb"_E2F2G3F|"Eb"_EDF_Ez4|
+"Gm"GFG2A4|"Gm"BA2G2F3|"C"G2F_E2D3|"C"_E2DAz4|
+"Bb"_EDD2_E4|"Bb"F_E3D2_E2|"F"F3GA2G2|"F"F_E2Gz4|
+"Dm"AG2F2_E3|"Dm"DDD4_E2|"Eb"F2GF_E4|"Eb"_EDBAz4|
+"Gm"BAG2F2_E2|"Gm"D_EF2G2F2|"C"A2GF_E2_E2|"C"F_ED2F_Ez2|
+"Bb"BA2G2F3|"Bb"_ED4D3|"F"D2_E3F3|"F"_E2BAz4|
+"Dm"_EDD2_E4|"Dm"FG2F_E4|"Eb"D_EF2G4|"Eb"A2G_Ez4|
+"Gm"BAG2F4|"Gm"_E3F3GA|"C"BAG3F3|"C"_E3D2Dz2|
+V: Ins
+Z4|
+Z3|A4G4|
+Z4|
+Z3|A4c4|
+Z4|
+Z3|A4G4|
+Z4|
+Z3|D4_E4|
+% chorus
+V: Vocal
+"Dm"BAB2A2G2|"Dm"F2G3AB2|"Eb"c3d'2cA2|"Eb"BA2_ef_ez2|
+"Gm"BAB2c4|"Gm"d'2cAA2B2|"C"A2G2F4|"C"_EDc'd'3z2|
+V: Ins
+Z4|
+Z3|A4D4|
+% outro
+V: Vocal
+"Dm"_ED_E2D4|"Dm"F_E3D3D|"Eb"D_EF2G2_E2|"Eb"AG2_Ez4|
+"Gm"BA2G2F3|"Gm"_E2FG3A2|"C"B2A2G2F2|"C"_E4DDz2|
+"Bb"z8|"Bb"z8|"F"z8|"F"z8|
+"Dm"z8|"Dm"z8|"Eb"z8|"Eb"z8|
+"Gm"z8|"Gm"z8|"C"z8|"C"z8|
+"Bb"z8|"Bb"z8|"F"z8|"Dm"z8|
+V: Ins
+Z4|
+Z3|A4D4|
+D2_E2D2C2|A2G2F2_E2|D_ED2C2_E2|F2G2A2B2|
+A2B2A2G2|F2_E2D2C2|d2_e2d2c2|A2G2F2_E2|
+D2_E2D2_E2|F2G2F2_E2|D_EFGA2B2|A2G2F2_E2|
+D2_E2D4|F2G2A2B2|A2G2F2_E2|_EDD4z2|
