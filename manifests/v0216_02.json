@@ -1,0 +1,33 @@
+{
+  "base_dir": "..",
+  "scores": {
+    "run1": "scores/llm_score_writer/hijaz_claude_amin/claude_01_song.abc",
+    "run2": "scores/llm_score_writer/hijaz_claude_amin/claude_02_song.abc",
+    "run3": "scores/llm_score_writer/hijaz_claude_amin/claude_03_song.abc",
+    "run4": "scores/llm_score_writer/hijaz_claude_amin/DS_04_song.abc"
+  },
+  "defaults": {
+    "repeat": 2,
+    "lora": "a015",
+    "cot": "melody",
+    "quantile": 0.95,
+    "guidance_scale": 1.5,
+    "lora_ar_scale": 0.75,
+    "lora_nar_scale": 1.0,
+    "trigger": true
+  },
+  "loras": {
+    "a015": {
+      "ar": "loras/blend/a0.15/v3instr_a0.15_ar.safetensors",
+      "nar": "loras/blend/a0.15/v3instr_a0.15_nar.safetensors"
+    }
+  },
+  "songs": [
+    {
+      "name": "v0216_02",
+      "style": "arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Kurd (Phrygian Mode), mood: \"dark solemn majesty, existential awe\"",
+      "lyrics": "///***///\n[Intro | single clean guitar | close-mic'd, plate reverb, short decay]\nأَرِقْتُ وَمَا هَـٰذَا السُّهَادُ الْمُؤَرِّقُ\nوَمَا بِيَ مِنْ سُقْمٍ وَمَا بِيَ مَعْشَقُ...\n\n[Verse 1 | solemn deep vocals | muted rhythmic guitars and steady bass]\nأَرِقْتُ وَمَا هَـٰذَا السُّهَادُ الْمُؤَرِّقُ\nوَمَا بِيَ مِنْ سُقْمٍ وَمَا بِيَ مَعْشَقُ...\nوَلَـٰكِنْ أَرَانِي لَا أَزَالُ بِحَادِثٍ\nأُغَادَى بِمَا لَمْ يُمْسِ عِنْدِي وَأُطْرَقُ...\nفَإِنْ يُمْسِ عِنْدِي الشَّيْبُ وَالْهَمُّ وَالْعَشَى\nفَقَدْ بِنَّ مِنِّي وَالسِّلَامُ تُفَلَّقُ...\nبِأَشْجَعَ أَخَّاذٍ عَلَى الدَّهْرِ حُكْمَهُ\nفَمِنْ أَيِّ مَا تَجْنِي الْحَوَادِثُ أَفْرَقُ...\n\n[Chorus | majestic soaring vocals | full orchestral build and guitar swell — Kurd]\nفَمَا أَنْتَ إِنْ دَامَتْ عَلَيْكَ بِخَالِدٍ\nكَمَا لَمْ يُخَلَّدْ قَبْلُ سَاسَا وَمَوْرَقُ...\nوَكِسْرَى شَهِنْشَاهُ ٱلَّذِي سَارَ مُلْكُهُ\nلَهُ مَا اشْتَهَى رَاحٌ عَتِيقٌ وَزَنْبَقُ...\nوَلَا عَادِيَا لَمْ يَمْنَعِ الْمَوْتَ مَالُهُ\nوَحِصْنٌ بِتَيْمَاءَ الْيَهُودِيِّ أَبْلَقُ...\n\n[Verse 2]\nبَنَاهُ سُلَيْمَانُ بْنُ دَاوُدَ حِقْبَةً\nلَهُ أَزَجٌ عَالٍ وَطَيٌّ مُوَثَّقُ...\nيُوَازِي كُبَيْدَاءَ السَّمَاءِ وَدُونَهُ\nبَلَاطٌ وَدَارَاتٌ وَكِلْسٌ وَخَنْدَقُ...\nلَهُ دَرْمَكٌ فِي رَأْسِهِ وَمَشَارِبٌ\nوَمِسْكٌ وَرَيْحَانٌ وَرَاحٌ تُصَفَّقُ...\nوَحُورٌ كَأَمْثَالِ الدُّمَى وَمَنَاصِفٌ\nوَقِدْرٌ وَطَبَّاخٌ وَصَاعٌ وَدَيْسَقُ...\nفَذَاكَ وَلَمْ يُعْجِزْ مِنَ الْمَوْتِ رَبَّهُ\nوَلَـٰكِنْ أَتَاهُ الْمَوْتُ لَا يَتَأَبَّقُ...\n\n[Outro | deep male vocals | clean electric guitar]\nفَذَاكَ وَلَمْ يُعْجِزْ مِنَ الْمَوْتِ رَبَّهُ\nوَلَـٰكِنْ أَتَاهُ الْمَوْتُ لَا يَتَأَبَّقُ...",
+      "score": "run1"
+    }
+  ]
+}
