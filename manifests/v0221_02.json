@@ -1,0 +1,31 @@
+{
+  "base_dir": "..",
+  "scores": {
+    "run1": "scores/llm_score_writer/v0221/01/kurd_antara.abc",
+    "run2": "scores/llm_score_writer/v0221/01/nahawand_amro.abc"
+  },
+  "defaults": {
+    "repeat": 4,
+    "lora": "a015",
+    "cot": "melody",
+    "quantile": 0.95,
+    "guidance_scale": 1.5,
+    "lora_ar_scale": 0.75,
+    "lora_nar_scale": 1.0,
+    "trigger": true
+  },
+  "loras": {
+    "a015": {
+      "ar": "loras/blend/a0.15/v3instr_a0.15_ar.safetensors",
+      "nar": "loras/blend/a0.15/v3instr_a0.15_nar.safetensors"
+    }
+  },
+  "songs": [
+    {
+      "name": "v0221_kurd_antara",
+      "style": "arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Kurd, Phrygian Mode, mood: \"Heroic, Tragic, Fierce\"",
+      "lyrics": "///***///\n[Intro | single clean instrument | close-mic'd, plate reverb, short decay]\nوَمُحَلِّمٌ يَسْعَوْنَ تَحْتَ لِوَائِهِمْ\nوَالْمَوْتُ تَحْتَ لِوَاءِ آلِ مُحَلِّمِ...\n\n[Verse 1 | deep baritone vocals | clean electric guitar]\nوَمُحَلِّمٌ يَسْعَوْنَ تَحْتَ لِوَائِهِمْ\nوَالْمَوْتُ تَحْتَ لِوَاءِ آلِ مُحَلِّمِ...\nأَيْقَنْتُ أَنْ سَيَكُونُ عِنْدَ لِقَائِهِمْ\nضَرْبٌ يَطِيرُ عَنِ الْفِرَاخِ الْجُثَّمِ...\nلَمَّا رَأَيْتُ الْقَوْمَ أَقْبَلَ جَمْعُهُمْ\nيَتَذَامَرُونَ كَرَرْتُ غَيْرَ مُذَمَّمِ...\nوَلَقَدْ هَمَمْتُ بِغَارَةٍ فِي لَيْلَةٍ\nسَوْدَاءَ حَالِكَةٍ كَلَوْنِ الْأَدْلَمِ...\n\n[Verse 2]\nيَدْعُونَ عَنْتَرَ وَالرِّمَاحُ كَأَنَّهَا\nأَشْطَانُ بِئْرٍ فِي لَبَانِ الْأَدْهَمِ...\nكَيْفَ التَّقَدُّمُ وَالرِّمَاحُ كَأَنَّهَا\nبَرْقٌ تَلَأْلَأَ فِي السَّحَابِ الْأَرْكَمِ...\nكَيْفَ التَّقَدُّمُ وَالسُّيُوفُ كَأَنَّهَا\nغَوْغَاءُ جَرَادٍ فِي كَثِيبٍ أَهْيَمِ...\nفَإِذَا اشْتَكَى وَقْعَ الْقَنَا بِلَبَانِهِ\nأَدْنَيْتُهُ مِنْ سَلِّ عَضْبٍ مِخْذَمِ...\n\n[Verse 3]\n[distorted guitar swell]\nمَا زِلْتُ أَرْمِيهِمْ بِغُرَّةِ وَجْهِهِ\nوَلَبَانِهِ حَتَّى تَسَرْبَلَ بِالدَّمِ...\nفَازْوَرَّ مِنْ وَقْعِ الْقَنَا بِلَبَانِهِ\nوَشَكَا إِلَيَّ بِعَبْرَةٍ وَتَحَمْحُمِ...\nلَوْ كَانَ يَدْرِي مَا الْمُحَاوَرَةُ اشْتَكَى\nوَلَكَانَ لَوْ عَلِمَ الْكَلَامَ مُكَلِّمِي...\nآسَيْتُهُ فِي كُلِّ أَمْرٍ نَابَنَا\nهَلْ بَعْدَ أُسْوَةِ صَاحِبٍ مِنْ مَذْمَمِ...\n\n[Outro | deep baritone vocals | clean electric guitar]\nآسَيْتُهُ فِي كُلِّ أَمْرٍ نَابَنَا\nهَلْ بَعْدَ أُسْوَةِ صَاحِبٍ مِنْ مَذْمَمِ...\n[End]",
+      "score": "run1"
+    }
+  ]
+}
