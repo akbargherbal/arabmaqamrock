@@ -560,6 +560,24 @@ class CapFollowsTheLength(unittest.TestCase):
                               "lyrics": "[instrumental]", "cap": 6000}])[0]
         self.assertEqual(song.cap, 6000)
 
+    def test_inline_key_fields_and_bracketed_chords_are_sized(self):
+        text = ("X:1\nT:\nM:2/4\nL:1/16\nQ:1/4=92\n"
+                "V: Vocal\nK:Dm\n"
+                "V: Vocal\n[K:Dm]\nD2D2A4|Z|\n"
+                "V: Ins\n[K:Dm]\nD2D2A4|[D8A8]|\n")
+        self.assertAlmostEqual(generate.abc_duration_s(text),
+                               4 * 60 / 92, places=4)
+        self.assertIsNone(generate.abc_duration_s(
+            "X:1\nM:4/4\nL:1/4\nQ:1/4=120\nV: Ins\nK:D\n(3D E F G|\n"))
+
+    def test_inline_key_inside_a_music_line_is_ignored_for_timing(self):
+        text = ("X:1\nT:\nM:2/4\nL:1/16\nQ:1/4=100\n"
+                "V: Vocal\nK:Dm\n"
+                "V: Vocal\nD2[K:Dm]D2A4|Z|\n"
+                "V: Ins\nZ|Z|\n")
+        self.assertAlmostEqual(generate.abc_duration_s(text),
+                               4 * 60 / 100, places=4)
+
     def test_no_score_still_uses_the_lyrics_fit(self):
         song = self.resolve([{"name": "a", "lyrics": "يا ليل يا ليل"}])[0]
         expected = generate.duration_cap(song.n_letters, 0.95)[2]

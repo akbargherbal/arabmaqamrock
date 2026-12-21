@@ -666,7 +666,58 @@ def _abc_bar_units(bar: str, unit: float) -> float | None:
             i += 1
         elif c in '<>':                   # broken rhythm: bar total unchanged
             i += 1
-        else:                             # tuplets, [chords], repeats: unsized
+        elif c == '[':                    # chord [CEG], [D8A8] or inline field
+            j = bar.find(']', i + 1)
+            if j < 0:
+                return None
+            content = bar[i + 1:j]
+            i = j + 1
+            if re.match(r"^[A-Za-z]:", content):
+                # Inline field such as [K:Dm]/[M:2/4]/[L:1/16]/[V:...].
+                # Timing fields are handled only as whole-line directives in
+                # abc_duration_s below; zero-time fields like K: are skipped.
+                if content[:1].upper() in "ML":
+                    return None
+                continue
+            suffix = ""
+            while i < n and (bar[i].isdigit() or bar[i] == '/'):
+                suffix += bar[i]
+                i += 1
+            inner_durs = []
+            has_explicit = False
+            k = 0
+            while k < len(content):
+                ch = content[k]
+                if ch in '^_=':
+                    k += 1
+                    while k < len(content) and content[k] in '^_=':
+                        k += 1
+                elif ch in 'ABCDEFGabcdefgzx':
+                    k += 1
+                    while k < len(content) and content[k] in "',":
+                        k += 1
+                    num = ''
+                    while k < len(content) and (content[k].isdigit()
+                                                or content[k] == '/'):
+                        num += content[k]
+                        k += 1
+                    if num:
+                        has_explicit = True
+                    inner_durs.append(_abc_len(num))
+                elif ch in ' \t,-~.':
+                    k += 1
+                else:
+                    return None
+            if not inner_durs:
+                return None
+            inner = max(inner_durs)
+            if suffix:
+                factor = _abc_len(suffix)
+                duration = inner * factor if has_explicit else factor
+            else:
+                duration = inner
+            total += unit * duration
+        else:                             # tuplets, repeat markers, etc.: unsized
             return None
     return total
 
@@ -674,10 +725,11 @@ def _abc_bar_units(bar: str, unit: float) -> float | None:
 def abc_duration_s(text: str) -> float | None:
     """Best-effort length of an ABC score in seconds, or None if unsure.
 
-    Sizes what transcribed/edited YuE2 scores use: X/T/M/L/Q headers, inline M:
-    changes, several voices, Z multi-measure rests, chord symbols, grace notes,
-    ties and broken rhythm. Returns None on constructs this does not size
-    (tuplets, [chords], repeat markers) so callers never warn on a wrong number.
+    Sizes what transcribed/edited YuE2 scores use: X/T/M/L/Q headers, inline
+    K/M/L fields, several voices, Z multi-measure rests, double-quoted chord
+    symbols, bracketed chords, grace notes, ties and broken rhythm. Returns
+    None on constructs this does not size (tuplets, repeat markers) so callers
+    never warn on a wrong number.
     """
     unit = meter = tempo = None
     cur: str | None = None
@@ -686,10 +738,31 @@ def abc_duration_s(text: str) -> float | None:
         line = raw_line.strip()
         if not line or line.startswith("%"):
             continue
+        # Inline key changes carry no time.  They may stand alone on a line
+        # (as in fixed scores) or sit before a bar in a music line.
+        line = re.sub(r"\[K:[^\]]*\]", "", line).strip()
+        if not line:
+            continue
         if line.startswith("V:"):
             cur = line[2:].strip().split()[0]
             lengths.setdefault(cur, 0.0)
             continue
+        # Standalone timing fields in brackets, e.g. [M:2/4] or [L:1/16].
+        m = re.fullmatch(r"\[([ML]):([^\]]*)\]", line)
+        if m:
+            if m.group(1) == "M":
+                m2 = re.match(r"^\s*(\d+/\d+)", m.group(2))
+                if not m2:
+                    return None
+                meter = _frac(m2.group(1))
+            else:
+                m2 = re.match(r"^\s*(\d+/\d+)", m.group(2))
+                if not m2:
+                    return None
+                unit = _frac(m2.group(1))
+            continue
+        if re.fullmatch(r"\[[A-Za-z]:[^\]]*\]", line):
+            continue                      # other inline field (V:, Q:, T:, ...)
         m = re.match(r"^L:\s*(\d+/\d+)", line)
         if m:
             unit = _frac(m.group(1))
@@ -897,8 +970,8 @@ def _cap_settings(raw: dict, explicit_q: float | None, n_letters: int,
                 return explicit_q or DEFAULT_QUANTILE, cap, "cap"
             check(False,
                   f"{where}: the score's length could not be parsed (tuplets, "
-                  f"[chords] or repeat markers), so the cap cannot come from the "
-                  f"piece — set \"cap\" explicitly")
+                  f"repeat markers or unsupported fields), so the cap cannot come "
+                  f"from the piece — set \"cap\" explicitly")
         score_cap = _score_cap(score_s)
         score_frames = math.ceil(score_s * FRAMES_PER_SECOND)
         if has_cap:
