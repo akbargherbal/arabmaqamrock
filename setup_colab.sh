@@ -74,6 +74,24 @@ fi
 echo "== 2. binary =="
 ./plumbing/fetch_binary.sh
 
+# The prebuilt audiocpp_cli links CUDA 12 (libcublas.so.12/libcudart.so.12). On a
+# CUDA-13 Colab image those ship only in the pip nvidia-*-cu12 wheels, and
+# cuda_loader_path.sh (sourced by run_one.sh) can only find libs that exist.
+# Without them every track dies in 0 s with exit=127 at load time.
+echo "== 2b. CUDA 12 runtime for the prebuilt binary =="
+if bash ./cuda_loader_path.sh --check ./bin/audiocpp_cli >/dev/null 2>&1; then
+  ok "audiocpp_cli shared libs resolve"
+else
+  warn "audiocpp_cli is missing CUDA 12 shared libs (libcublas.so.12/libcudart.so.12) — installing nvidia-*-cu12 wheels"
+  python3 -m pip install -q --disable-pip-version-check \
+    nvidia-cublas-cu12 nvidia-cuda-runtime-cu12 \
+    || die "pip install of nvidia-cublas-cu12 / nvidia-cuda-runtime-cu12 failed"
+  if ! bash ./cuda_loader_path.sh --check ./bin/audiocpp_cli; then
+    die "audiocpp_cli still has missing shared libs after installing CUDA 12 runtime wheels"
+  fi
+  ok "audiocpp_cli shared libs resolve (CUDA 12 runtime installed)"
+fi
+
 echo "== 3. model + LoRA (plumbing/loras.manifest) =="
 hf download "$HF_GGUF_REPO" yue2-3b-bf16.gguf yue2-vae-f16.gguf --local-dir "$MODELS" >/dev/null && ok "ggufs"
 hf download "$HF_GGUF_REPO" --include "sidecars/*" --local-dir "$MODELS" >/dev/null && ok "sidecars"

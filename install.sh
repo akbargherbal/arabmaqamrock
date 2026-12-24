@@ -71,6 +71,25 @@ echo "== 1. binary =="
 ./plumbing/fetch_binary.sh "${BIN_ARGS[@]}"
 [ -x bin/audiocpp_cli ] || { echo "no bin/audiocpp_cli after fetch_binary.sh" >&2; exit 1; }
 
+# The prebuilt audiocpp_cli links CUDA 12 (libcublas.so.12/libcudart.so.12). On a
+# CUDA-13 host those ship only in the pip nvidia-*-cu12 wheels, and
+# cuda_loader_path.sh (sourced by run_one.sh) can only find libs that exist.
+# Without them every track dies in 0 s with exit=127 at load time.
+echo "== 1b. CUDA 12 runtime for the prebuilt binary =="
+if bash ./cuda_loader_path.sh --check ./bin/audiocpp_cli >/dev/null 2>&1; then
+  echo "  [ok] audiocpp_cli shared libs resolve"
+else
+  echo "  [warn] audiocpp_cli is missing CUDA 12 shared libs (libcublas.so.12/libcudart.so.12) — installing nvidia-*-cu12 wheels"
+  python3 -m pip install -q --disable-pip-version-check \
+    nvidia-cublas-cu12 nvidia-cuda-runtime-cu12 \
+    || { echo "  [FAIL] pip install of nvidia-cublas-cu12 / nvidia-cuda-runtime-cu12 failed" >&2; exit 1; }
+  if ! bash ./cuda_loader_path.sh --check ./bin/audiocpp_cli; then
+    echo "  [FAIL] audiocpp_cli still has missing shared libs after installing CUDA 12 runtime wheels" >&2
+    exit 1
+  fi
+  echo "  [ok] audiocpp_cli shared libs resolve (CUDA 12 runtime installed)"
+fi
+
 echo "== 2. YuE2 GGUF model (bf16 + f16 VAE + sidecars) =="
 mkdir -p "$MODELS"
 $HF download "$HF_GGUF_REPO" yue2-3b-bf16.gguf yue2-vae-f16.gguf --local-dir "$MODELS"
