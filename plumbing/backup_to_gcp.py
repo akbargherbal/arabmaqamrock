@@ -8,9 +8,11 @@ logic, and CLI), narrowed to what this repo produces:
       runs/   <-  ./out/     (one folder per generation run, from generate.py)
       logs/   <-  ./logs/    (setup + this daemon's own log)
 
-`gsutil rsync` is append/update-only (no `-d`): nothing is ever deleted
-remote. If a pass catches a WAV mid-write, the next pass re-uploads it once
-its size settles, so a torn upload self-heals.
+`gcloud storage rsync` (preferred when `gcloud` is on PATH, so it uses the
+authenticated Cloud SDK config; standalone `gsutil` is the fallback) is
+append/update-only (no delete flag): nothing is ever deleted remote. If a pass
+catches a WAV mid-write, the next pass re-uploads it once its size settles, so
+a torn upload self-heals.
 
 By default this sidecar treats every run as a trial: finished WAVs are
 transcoded to MP3 (cached under `.cache/gcs_mp3/`) and only the MP3 is
@@ -150,7 +152,10 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--once", action="store_true", help="Run one pass and exit.")
     p.add_argument("--dry-run", action="store_true",
                    help="Log the sync commands but upload nothing.")
-    p.add_argument("--gsutil", default="gsutil", help="gsutil executable to use.")
+    p.add_argument("--gsutil", default=None,
+                   help="Storage CLI executable to use. Default: auto — prefer "
+                        "'gcloud storage' (uses gcloud auth), else 'gsutil'. "
+                        "Pass 'gsutil' to force standalone gsutil.")
     p.add_argument("--log-file", default=str(DEFAULT_LOG),
                    help=f"Log file (default: {DEFAULT_LOG}).")
     p.add_argument("--exclude", action="append", default=[],
@@ -202,12 +207,45 @@ def setup_logging(log_file: str) -> logging.Logger:
     return logger
 
 
+def resolve_storage_cli(preferred: str | None = None) -> list[str]:
+    """Return the CLI argv prefix for GCS operations.
+
+    Auto (the default) prefers `gcloud storage`: the standalone pip/apt
+    `gsutil` does not read gcloud's CLOUDSDK_CONFIG, so it runs anonymously
+    and gets 401 on the bucket even though `gcloud auth` is valid. Explicit
+    `--gsutil` keeps the old standalone path available.
+    """
+    if preferred and preferred != "auto":
+        return [preferred]
+    if shutil.which("gcloud"):
+        return ["gcloud", "storage"]
+    if shutil.which("gsutil"):
+        return ["gsutil"]
+    return []
+
+
+def storage_cli(args: argparse.Namespace) -> list[str]:
+    """Resolved CLI stored by main(), or derive one for test Namespaces."""
+    cli = getattr(args, "storage_cli", None)
+    if cli:
+        return list(cli)
+    preferred = getattr(args, "gsutil", None)
+    if preferred not in (None, "auto"):
+        return [preferred]
+    return resolve_storage_cli(preferred)
+
+
 def sync(src: Path, dst: str, args: argparse.Namespace, logger: logging.Logger,
          *, exclude: list[str] | tuple[str, ...] = ()) -> bool:
-    # gsutil honours only the last -x flag, so combine every pattern.
+    # Both CLIs honour only the last -x flag, so combine every pattern.
     patterns = DEFAULT_EXCLUDES + list(args.exclude) + list(exclude)
-    cmd = [args.gsutil, "-m", "rsync", "-r", "-x",
-           "(" + "|".join(patterns) + ")", str(src), dst.rstrip("/") + "/"]
+    cli = storage_cli(args)
+    if cli[-2:] == ["gcloud", "storage"] or cli[-1:] == ["storage"]:
+        cmd = [*cli, "rsync", "-r", "-x",
+               "(" + "|".join(patterns) + ")", str(src), dst.rstrip("/") + "/"]
+    else:
+        cmd = [*cli, "-m", "rsync", "-r", "-x",
+               "(" + "|".join(patterns) + ")", str(src), dst.rstrip("/") + "/"]
     logger.info("syncing %s -> %s", src, dst)
     if args.dry_run:
         logger.info("dry-run: %s", " ".join(cmd))
@@ -224,7 +262,7 @@ def sync(src: Path, dst: str, args: argparse.Namespace, logger: logging.Logger,
 
 def read_remote_json(remote: str, args: argparse.Namespace,
                      logger: logging.Logger) -> dict | None:
-    result = subprocess.run([args.gsutil, "cat", remote],
+    result = subprocess.run([*storage_cli(args), "cat", remote],
                             capture_output=True, text=True)
     if result.returncode != 0 or not result.stdout.strip():
         return None
@@ -267,7 +305,7 @@ def ensure_manifest(prefix: str, run_name: str, targets, args: argparse.Namespac
     if args.dry_run:
         logger.info("dry-run: would write manifest %s", remote)
         return True
-    result = subprocess.run([args.gsutil, "cp", "-", remote],
+    result = subprocess.run([*storage_cli(args), "cp", "-", remote],
                             input=payload, capture_output=True, text=True)
     if result.returncode != 0:
         logger.error("could not write manifest %s: %s", remote,
@@ -284,7 +322,7 @@ def copy_file(src: Path, dst_dir: str, args: argparse.Namespace,
         logger.error("cannot copy missing file: %s", src)
         return False
     dst = dst_dir.rstrip("/") + "/" + src.name
-    cmd = [args.gsutil, "cp", str(src), dst]
+    cmd = [*storage_cli(args), "cp", str(src), dst]
     logger.info("copying %s -> %s", src, dst)
     if args.dry_run:
         logger.info("dry-run: %s", " ".join(cmd))
@@ -487,11 +525,16 @@ def main() -> int:
     args = parse_args()
     logger = setup_logging(args.log_file)
 
-    gsutil = shutil.which(args.gsutil)
-    if not gsutil:
-        logger.error("could not find '%s' on PATH", args.gsutil)
+    cli = resolve_storage_cli(args.gsutil)
+    executable = shutil.which(cli[0]) if cli else None
+    if not executable:
+        logger.error("could not find %s on PATH",
+                     args.gsutil if args.gsutil not in (None, "auto")
+                     else "'gcloud' or 'gsutil'")
         return 2
-    args.gsutil = gsutil
+    args.storage_cli = [executable, *cli[1:]]
+    args.gsutil = executable
+    logger.info("storage cli: %s", " ".join(args.storage_cli))
 
     args.base = (args.base or DEFAULT_BASE).rstrip("/")
     if not args.base:

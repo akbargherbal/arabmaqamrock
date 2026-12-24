@@ -54,6 +54,48 @@ class ExcludeTests(unittest.TestCase):
             [backup_to_gcp.WAV_EXCLUDE])
 
 
+class StorageCliTests(unittest.TestCase):
+    def test_auto_prefers_gcloud_storage(self):
+        with mock.patch.object(
+            backup_to_gcp.shutil, "which",
+            side_effect=lambda name: f"/usr/bin/{name}" if name in ("gcloud", "gsutil") else None,
+        ):
+            self.assertEqual(
+                backup_to_gcp.resolve_storage_cli(None),
+                ["gcloud", "storage"])
+
+    def test_auto_falls_back_to_gsutil(self):
+        with mock.patch.object(
+            backup_to_gcp.shutil, "which",
+            side_effect=lambda name: "/usr/bin/gsutil" if name == "gsutil" else None,
+        ):
+            self.assertEqual(backup_to_gcp.resolve_storage_cli(None), ["gsutil"])
+
+    def test_explicit_gsutil_is_kept(self):
+        self.assertEqual(
+            backup_to_gcp.resolve_storage_cli("/opt/bin/gsutil"),
+            ["/opt/bin/gsutil"])
+
+    def test_sync_dry_run_uses_gcloud_storage_without_gsutil_m_flag(self):
+        args = make_args(gsutil=None)
+        args.storage_cli = ["gcloud", "storage"]
+        logger = mock.Mock()
+        self.assertTrue(backup_to_gcp.sync(
+            Path("/tmp/src"), "gs://b/runs", args, logger))
+        logged = logger.info.call_args.args
+        self.assertIn("dry-run:", logged[0])
+        self.assertIn("gcloud storage rsync -r -x", logged[1])
+        self.assertNotIn(" -m ", logged[1])
+
+    def test_sync_dry_run_keeps_gsutil_flags(self):
+        args = make_args(gsutil="/usr/bin/gsutil")
+        logger = mock.Mock()
+        self.assertTrue(backup_to_gcp.sync(
+            Path("/tmp/src"), "gs://b/runs", args, logger))
+        logged = logger.info.call_args.args
+        self.assertIn("/usr/bin/gsutil -m rsync -r -x", logged[1])
+
+
 class RootDetectionTests(unittest.TestCase):
     def test_run_root_with_wav(self):
         with tempfile.TemporaryDirectory() as tmp:

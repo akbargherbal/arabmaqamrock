@@ -53,7 +53,25 @@ command -v nvidia-smi >/dev/null 2>&1 && ok "nvidia-smi: $(nvidia-smi --query-gp
 command -v hf >/dev/null 2>&1 && ok "hf cli present" || die "hf missing: pip install -U 'huggingface_hub[cli]'"
 command -v ffmpeg >/dev/null 2>&1 && ok "ffmpeg present (MP3 trial upload)" || warn "ffmpeg missing — backup will upload WAVs instead of MP3"
 [ -n "${HF_TOKEN:-}" ] && ok "HF_TOKEN set" || warn "HF_TOKEN not set in this shell (public repos only)"
-command -v gsutil >/dev/null 2>&1 && ok "gsutil present (backup daemon)" || warn "gsutil missing — backup daemon will not run"
+if command -v gcloud >/dev/null 2>&1 || command -v gsutil >/dev/null 2>&1; then
+  ok "GCS storage CLI present (backup daemon)"
+else
+  warn "no gcloud/gsutil — backup daemon will not run"
+fi
+# Standalone gsutil (pip/apt) does not read gcloud's auth and runs anonymously
+# (401 on the bucket). Link it to gcloud's legacy credentials once, if present;
+# otherwise prefer `gcloud storage` (backup_to_gcp.py does this automatically).
+if command -v gsutil >/dev/null 2>&1 && command -v gcloud >/dev/null 2>&1 \
+   && [ ! -e "$HOME/.boto" ]; then
+  acct="$(gcloud config get-value account 2>/dev/null | tail -n1 || true)"
+  legacy="${CLOUDSDK_CONFIG:-$HOME/.config/gcloud}/legacy_credentials/$acct/.boto"
+  if [ -n "$acct" ] && [ "$acct" != "(unset)" ] && [ -f "$legacy" ]; then
+    ln -s "$legacy" "$HOME/.boto"
+    ok "gsutil auth linked to gcloud account $acct"
+  else
+    warn "standalone gsutil has no ~/.boto; use 'gcloud storage' instead"
+  fi
+fi
 
 # run_one.sh wraps the binary in /usr/bin/time -v -o for its wall/RSS metrics; the
 # bash builtin cannot do that. Colab images don't always ship the time package, and

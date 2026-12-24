@@ -52,7 +52,7 @@ are re-downloaded on a fresh VM. Which LoRAs: `plumbing/loras.manifest`.
 | `fetch_loras.sh` | stage the YuE2 LoRA adapters declared in `loras.manifest`; enabled rows by default, `--all` / `--only <set>` for the opt-in ones, `--check` to verify a staged tree offline |
 | `loras.manifest` | the LoRA staging table: one row per file (set, repo, target dir, file, sha256) plus an `on`/`off` column — the single place to add a set or change what the installers fetch |
 | `setup_transcribe.sh` | build the optional repo-local `.venv-sheetsage2` for `./transcribe.sh` (Python 3.11, CPU default; `--cuda` opt-in) |
-| `backup_to_gcp.py` | mirror `./out/` → `runs/` and `./logs/` → `logs/` on a timer (append-only `gsutil rsync`); transcodes finished WAVs to MP3 and archives completed transcript dirs by default |
+| `backup_to_gcp.py` | mirror `./out/` → `runs/` and `./logs/` → `logs/` on a timer (append-only `gcloud storage rsync`, falling back to `gsutil`); transcodes finished WAVs to MP3 and archives completed transcript dirs by default |
 | `audio_export.py` | find finished WAVs, keep the MP3 cache outside `out/`, verify each encode; used by `backup_to_gcp.py` |
 | `transcript_archive.py` | deterministic `<take>.tar.gz` archives for complete transcript song dirs + `_archive_index.json`; `--verify`/`--dry-run` |
 | `mark_production.py` | write `UPLOAD_POLICY.json` to upload selected WAVs (or a whole run) instead of MP3 |
@@ -93,6 +93,12 @@ Only one backup daemon may run per checkout: a second `--interval-minutes`
 loop exits with code 4 ("another backup daemon is already running") instead of
 duplicating the sync. `--allow-concurrent` overrides, and `--once` is always
 allowed (handy for cron).
+
+On fresh VMs, use `gcloud storage ...` for manual GCS commands (it uses the
+`gcloud auth login` credentials). Standalone pip/apt `gsutil` ignores gcloud's
+credentials and fails with 401; `backup_to_gcp.py` therefore prefers
+`gcloud storage`, and `setup_colab.sh` links `~/.boto` to gcloud's legacy
+credentials when present so even explicit `gsutil` calls work.
 
 The transcription venv and its module cache are git-ignored
 (`.venv-sheetsage2/`, `.cache/`). Nothing in the generation path imports them.
