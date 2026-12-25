@@ -38,7 +38,7 @@ SOURCE_INDEX = "gs://akbar-december-2024-backup/TRANSCRIPTS/YT500/_index.json"
 SOURCE_ABC = "gs://akbar-december-2024-backup/TRANSCRIPTS/YT500/YT500/abc"
 BUNDLE = "gs://akbar-december-2024-backup/GENERATION/YT500_INSTRUMENTAL"
 
-REFERENCE = ROOT / "manifests" / "fadhl_shaker_instrumental_18.json"
+REFERENCE = ROOT / "manifests" / "archive" / "fadhl_shaker_instrumental_18.json"
 MANIFEST = ROOT / "manifests" / "yt500_instrumental_489.json"
 SCORES = ROOT / "scores" / "yt500_instrumental"
 SRC = ROOT / "scores" / "yt500_src"

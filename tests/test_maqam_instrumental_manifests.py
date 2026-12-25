@@ -22,7 +22,7 @@ assert SPEC and SPEC.loader
 gen = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gen)
 
-REFERENCE = ROOT / "manifests" / "maqam_instrumental_songs_03.json"
+REFERENCE = ROOT / "manifests" / "archive" / "maqam_instrumental_songs_03.json"
 
 
 def _load_manifest(path: Path) -> dict:
