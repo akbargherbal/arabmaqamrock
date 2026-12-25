@@ -115,10 +115,17 @@ Per-song fields (`strict` — unknown keys are an error):
 | `trigger` | `true` (default) / `false`; `false` keeps the LoRA trigger word out of the style (base-model runs) |
 | `guidance_scale`, `semantic_*`, `abc_*` | optional per-song sampler controls (see below) |
 | `lora_ar_scale` / `lora_nar_scale` | optional adapter blend, 0.0–1.5 (default 1.0) |
+| `maqam` / `mood` | optional metadata conveniences: non-empty string, or (mood) a non-empty list of strings; recorded, never sent to the model |
+| `metadata` | optional free-form JSON object for any other provenance fields (maqam, mood, tags, source, …); recorded, never sent to the model |
 
 `defaults` supplies `style`/`style_file`, `lyrics`/`lyrics_file`,
 `lyrics_from_score`, `repeat`, `quantile`, `lora`, `score`/`abc_file`/`cot`,
-`trigger`, and any control key for every song; a per-song field always wins.
+`trigger`, `maqam`, `mood`, `metadata`, and any control key for every song; a
+per-song field always wins. `metadata` is shallow-merged (song keys override
+defaults); direct `maqam`/`mood` win over the same key inside `metadata`. Both
+land in `batch_manifest.json` and the per-track sidecar. Metadata is provenance
+only — it does not alter style/lyrics conditioning; put maqam/mood in the style
+prompt when the model should hear it.
 This makes the section plan a corpus constant instead of a line repeated in every
 song entry — either a hand-written tag plan (e.g.
 `"lyrics": "[intro]\n[instrumental]\n[outro]"`) or one derived per song from that

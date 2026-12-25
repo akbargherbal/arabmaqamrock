@@ -30,7 +30,8 @@ Schema (strict: unknown keys are an error)
         "quantile":   0.95,                # cap quantile: 0.90 / 0.95 / 0.975
         "lora":       "v2",                # alias for songs with no 'lora'
         "cot":        "full",              # required when a score is given (see below)
-        "trigger":    false                # false = do NOT prepend "arabmaqamrock"
+        "trigger":    false,               # false = do NOT prepend "arabmaqamrock"
+        "metadata":   {"tags": ["..."], "source": "..."}  # free-form provenance
       },
       "songs": [
         {
@@ -53,10 +54,19 @@ Schema (strict: unknown keys are an error)
           "guidance_scale": 1.5,           # optional request options, per song (song > defaults);
           "semantic_temperature": 0.9,     # only keys you set are passed, never defaults.
           "lora_ar_scale": 0.7,            # adapter blend 0..1.5 (LORA_AR_SCALE/LORA_NAR_SCALE)
-          "lora_nar_scale": 0.7
+          "lora_nar_scale": 0.7,
+          "maqam":  "Hijaz",                # convenience metadata key (ignored by the model)
+          "mood":   "longing, nostalgic, lush beauty",  # or a list of strings
+          "metadata": {"tags": ["tarab"], "source": "..."}  # arbitrary JSON provenance
         }
       ]
     }
+
+Metadata (`metadata`, plus the `maqam`/`mood` convenience keys) is resolved
+song > defaults (shallow merge for `metadata`; convenience keys win over the
+same key inside `metadata`) and copied to batch_manifest.json and each
+per-track sidecar. It is provenance only: style/lyrics conditioning and audio
+output do not change. Unknown song/default keys are still errors.
 
 Per-song controls map 1:1 to audio.cpp `--request-option` names (allowed keys:
 guidance_scale, semantic_temperature, semantic_top_p, semantic_top_k,
@@ -183,10 +193,11 @@ COT_MODES = ("off", "melody", "full")
 
 SONG_KEYS = {"name", "style", "style_file", "lyrics", "lyrics_file",
              "lyrics_from_score", "repeat", "seeds", "seed", "cap", "quantile",
-             "lora", "abc_file", "score", "cot", "trigger"}
+             "lora", "abc_file", "score", "cot", "trigger",
+             "maqam", "mood", "metadata"}
 DEFAULT_KEYS = {"style", "style_file", "lyrics", "lyrics_file",
                 "lyrics_from_score", "repeat", "quantile", "lora", "abc_file",
-                "score", "cot", "trigger"}
+                "score", "cot", "trigger", "maqam", "mood", "metadata"}
 LORA_SPEC_KEYS = {"dir", "ar", "nar"}
 
 # Per-song generation controls. Each key maps 1:1 to an audio.cpp
@@ -252,6 +263,7 @@ class Song:
     controls: dict = field(default_factory=dict)  # resolved request options (per song)
     lora_scale: dict = field(default_factory=dict)  # {"ar": x, "nar": y} when set
     cap_source: str = "cap"  # cap | quantile | score (where the cap came from)
+    metadata: dict = field(default_factory=dict)  # free-form provenance; never conditioned on
 
 
 @dataclass
@@ -272,6 +284,7 @@ class Track:
     score_label: str | None = None  # alias or file name, for the plan table
     controls: dict = field(default_factory=dict)  # resolved request options
     lora_scale: dict = field(default_factory=dict)  # {"ar": x, "nar": y} when set
+    metadata: dict = field(default_factory=dict)  # free-form provenance from the manifest
 
 
 @dataclass
@@ -1087,6 +1100,44 @@ def _lora_scale(raw: dict, defaults: dict, where: str) -> dict:
     return out
 
 
+def _validate_mood(value, where: str):
+    if isinstance(value, str):
+        check(value.strip(), f"{where}: non-empty string required")
+        return value
+    check(isinstance(value, list) and value,
+          f"{where}: non-empty string or non-empty array of non-empty strings required")
+    for i, item in enumerate(value):
+        check(isinstance(item, str) and item.strip(),
+              f"{where}[{i}]: non-empty string required")
+    return list(value)
+
+
+def _metadata(raw: dict, defaults: dict, where: str) -> dict:
+    """Resolve free-form per-song provenance (song > defaults).
+
+    Accepted as an arbitrary JSON object under 'metadata', plus the convenience
+    fields 'maqam' and 'mood'. Metadata is recorded in batch_manifest.json and
+    the per-track sidecar; it never changes the style/lyrics sent to the model.
+    """
+    out: dict = {}
+    for obj, label in ((defaults, "input.defaults"), (raw, where)):
+        if "metadata" in obj:
+            md = obj["metadata"]
+            check(isinstance(md, dict), f"{label}.metadata: object required")
+            for key in md:
+                check(isinstance(key, str) and key.strip(),
+                      f"{label}.metadata: keys must be non-empty strings")
+            out.update(md)
+        if "maqam" in obj:
+            value = obj["maqam"]
+            check(isinstance(value, str) and value.strip(),
+                  f"{label}.maqam: non-empty string required")
+            out["maqam"] = value
+        if "mood" in obj:
+            out["mood"] = _validate_mood(obj["mood"], f"{label}.mood")
+    return out
+
+
 def _fmt_num(value) -> str:
     return str(value) if isinstance(value, int) else f"{value:g}"
 
@@ -1210,12 +1261,13 @@ def resolve_songs(data: dict, base_dir: Path, cli_quantile: float | None = None,
 
         controls = _controls(raw, defaults, where, cot, abc_text is not None)
         lora_scale = _lora_scale(raw, defaults, where)
+        metadata = _metadata(raw, defaults, where)
 
         songs.append(Song(name, style_text, lyrics_text, cap, quantile, n_letters,
                           _seed_spec(raw, defaults, where),
                           _lora_alias(raw, defaults, loras or {}, where),
                           abc_text, abc_source, score_alias, cot, score_s,
-                          controls, lora_scale, cap_source))
+                          controls, lora_scale, cap_source, metadata))
     return songs
 
 
@@ -1257,7 +1309,7 @@ def build_tracks(songs: list[Song], limit: int | None = None,
                                 song.cot, song.score_alias, song.score_s,
                                 song.score_alias or (song.abc_source.name
                                                      if song.abc_source else None),
-                                song.controls, song.lora_scale))
+                                song.controls, song.lora_scale, song.metadata))
     return tracks
 
 
@@ -1543,6 +1595,7 @@ def materialize(run_dir: Path, songs: list[Song], raw_input: bytes,
             "cot": p["cot"], "abc_file": p["abc_file"], "abc_sha256": p["abc_sha256"],
             "score_alias": p["score_alias"],
             "controls": t.controls, "lora_scale": t.lora_scale,
+            "metadata": t.metadata,
         })
     (run_dir / "batch_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -1665,6 +1718,7 @@ def sidecar_fields(t: Track, prompt_info: dict, fp: dict, gpu: dict) -> dict:
         "cot": t.cot,
         "controls": t.controls,
         "lora_scale": t.lora_scale,
+        "metadata": t.metadata,
         # Batch-global env opts still drive the render when no control keys are
         # set; record them so an env-driven run is replayable too.
         "request_opts_env": (None if t.controls
