@@ -4,7 +4,7 @@
     "ajam_01": "scores/lahn/v050/ajam_01.abc"
   },
   "defaults": {
-    "repeat": 1,
+    "repeat": 4,
     "lora": "a015",
     "cot": "melody",
     "quantile": 0.95,
