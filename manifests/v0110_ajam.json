@@ -1,0 +1,36 @@
+{
+  "base_dir": "..",
+  "scores": {
+    "ajam_01": "scores/lahn/v0110/ajam_01.abc",
+    "ajam_02": "scores/lahn/v0110/ajam_02.abc"
+  },
+  "defaults": {
+    "repeat": 4,
+    "lora": "a015",
+    "cot": "melody",
+    "quantile": 0.95,
+    "guidance_scale": 1.5,
+    "lora_ar_scale": 0.75,
+    "lora_nar_scale": 1.0,
+    "style": "arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Ajam, Major Scale (Ionian), mood: \"heroic, stoic pride, fierce resolve\"",
+    "lyrics": "///***///\n[Intro | single clean guitar | close-mic'd, plate reverb, short decay]\nيَا أَيُّهَا الْمُغْتَابُنَا\nجَهْلًا بِنَا وَوُلِدْتَ عَبْدَا...\n\n[Verse 1 | powerful resonant vocals | muted rhythmic guitars and steady bass]\nيَا أَيُّهَا الْمُغْتَابُنَا\nجَهْلًا بِنَا وَوُلِدْتَ عَبْدَا...\n\n[Chorus | triumphant soaring vocals | full orchestral build and guitar swell — Ajam]\nلَيْسَ الْجَمَالُ بِمِئْزَرٍ\nفَاعْلَمْ وَإِنْ رُدِّيتَ بُرْدَا...\nإِنَّ الْجَمَالَ مَعَادِنٌ\nوَمَنَاقِبٌ أَوْرَثْنَ مَجْدَا...\n\n[Verse 2]\nأَعْدَدْتُ لِلْحَدَثَانِ سَابِغَةً\nوَعَدَّاءً عَلَنْدَى...\nنَهْدًا وَذَا شُطَبٍ يَقُدُّ\nالْبِيضَ وَالْأَبْدَانَ قَدَّا...\nوَعَلِمْتُ أَنِّي يَوْمَ ذَاكَ\nمُنَازِلٌ كَعْبًا وَنَهْدَا...\nقَوْمٌ إِذَا لَبِسُوا الْحَدِيدَ\nتَنَمَّرُوا حَلَقًا وَقِدَّا...\nكُلُّ امْرِئٍ يَجْرِي إِلَى\nيَوْمِ الْهِيَاجِ بِمَا اسْتَعَدَّا...\n\n[Verse 3]\nلَمَّا رَأَيْتُ نِسَاءَنَا\nيَفْحَصْنَ بِالْمَعْزَاءِ شَدَّا...\nوَبَدَتْ لَمِيسُ كَأَنَّهَا\nبَدْرُ السَّمَاءِ إِذَا تَبَدَّى...\nوَبَدَتْ مَحَاسِنُهَا ٱلَّتِي\nتَخْفَى وَكَانَ الْأَمْرُ جِدَّا...\nنَازَلْتُ كَبْشَهُمُ وَلَمْ\nأَرَ مِنْ نِزَالِ الْكَبْشِ بُدَّا...\nهُمْ يَنْذُرُونَ دَمِي وَأَنْذُرُ\nإِنْ لَقِيتُ بِأَنْ أَشُدَّا...\n\n[Chorus]\nلَيْسَ الْجَمَالُ بِمِئْزَرٍ\nفَاعْلَمْ وَإِنْ رُدِّيتَ بُرْدَا...\nإِنَّ الْجَمَالَ مَعَادِنٌ\nوَمَنَاقِبٌ أَوْرَثْنَ مَجْدَا...\n\n[Verse 4]\nكَمْ مِنْ أَخٍ لِيَ صَالِحٍ\nبَوَّأْتُهُ بِيَدَيَّ لَحْدَا...\nمَا إِنْ جَزِعْتُ وَلَا هَلِعْتُ\nوَلَا يَرُدُّ بُكَايَ زَنْدَا...\nأَلْبَسْتُهُ أَثْوَابَهُ\nوَخُلِقْتُ يَوْمَ خُلِقْتُ جَلْدَا...\nأُغْنِي غَنَاءَ الذَّاهِبِينَ\nأُعَدُّ لِلْأَعْدَاءِ عَدَّا...\nذَهَبَ ٱلَّذِينَ أُحِبُّهُمْ\nوَبَقِيتُ مِثْلَ السَّيْفِ فَرْدَا...\n\n[Outro | deep male vocals | clean electric guitar]\nذَهَبَ ٱلَّذِينَ أُحِبُّهُمْ\nوَبَقِيتُ مِثْلَ السَّيْفِ فَرْدَا...\n[End]",
+
+    "trigger": true
+  },
+  "loras": {
+    "a015": {
+      "ar": "loras/blend/a0.15/v3instr_a0.15_ar.safetensors",
+      "nar": "loras/blend/a0.15/v3instr_a0.15_nar.safetensors"
+    }
+  },
+  "songs": [
+    {
+      "name": "v0110_ajam_amr_ibn_maadi_yakrib_01",
+      "score": "ajam_01"
+    },
+    {
+      "name": "v0110_ajam_amr_ibn_maadi_yakrib_02",
+      "score": "ajam_02"
+    }
+  ]
+}
