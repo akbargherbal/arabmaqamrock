@@ -1,0 +1,123 @@
+X:1
+T:
+M:4/4
+L:1/32
+Q:1/4=84
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:D
+% intro
+V: Vocal
+Z|Z|A,4=F8=F4=F8^D4=D4|D4=F4G2=F2^D4=D4D8^D2=D2|
+V: Ins
+z12A,2A,2A,4=C4D4^D4|=F2^D2z24=C4|Z|Z|
+% intro
+V: Vocal
+=C8^D4=D4=C4=C2z8z2|A,4D8D4D8D4=C4|=C4^A,8^A,4=C8D4D4|^A,4=C8^A,4^A,4=A,8z4|
+V: Ins
+Z|Z|Z|Z|
+% intro
+V: Vocal
+Z|
+V: Ins
+z8D2^D2=F2G2A2^A2G2=F2^D4z4|
+% verse
+V: Vocal
+A,4=F8=F4=F8^D4=D4|D4=F4G2=F2^D4=D4D8^D2=D2|=C8^D4=D4=C4=C2z8z2|A,4D8D4D8D4=C4|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+=C4^A,8^A,4=C8D4D4|^A,4=C8^A,4^A,4=A,8z4|z8G4=c4d2^d6^d2^d2^d4|d2d4=c4G2^A4^A2=A2A8z4|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+A4A4^A2d2d2d2d2d2d4d2d4d2-|d4=f4^d2^d2^d2z16z2|z4^d4^d4=f2g4g2g4g4=f2^d2-|^d2=d4=c2^d6=d2d8z8|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+d4=f4g2a2a2a2a2a2a4a2a2a2g2|g2=f2g4a2^a6z16|z8A4d8d8d4|d4d4^d8=d8^d4=f4|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+^d4=d4^d8=d4=c8z4|A4d8d4=c4d8=c4|d4=c4^A4^A4d8=c4^A4|A4A8z16z4|
+V: Ins
+Z|Z|Z|Z|
+% interlude
+V: Vocal
+Z|Z|
+V: Ins
+d4D2D2D2D2=c4d4z8d2^d2|=f8=f2^d2=f2g2^d8=c2^A2=c2^d2|
+% verse
+V: Vocal
+z4A4d8d8d8|^d4=f4=d4d4^d4=f4=f4^d4|d4d4^d4=d4d4z12|d4=c8=c4d8d4=c4|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+d12=c4=c4^A4^A4^A4|d8=c4^A4=A4A4A8|z8^d2=f2g2g2g2g6=f2^a4g2-|g2=f2^d2^d4=d2=f4=f2z12z2|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+^d2=f2^d2=f2^d2=d2d4=f2^d2=d2d4=f4d2|=c2=c4=c4z16z6|A4d8=f4^d4=d4d4a4|=f4=f4^d4^d8=d4=f4^d4|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+^d8^d2=d2=c4z16|^d4=f4^d4=d4=c4d4=c4d4|^d4=c4^A4^A4g8^a4^a4|a4a24-a4-|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+a16-a4z12|z8^d4^d8=c2=c4^d4=d2-|d2d4=c4^A8=c4d8d2-|d2^A4^A8=A4^A4^A2=A4A4-|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+A8z24|A4A8A4G4A8^A4|A8A8d8=c4d4|=c4z24z4|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+z4^A2=c4^d8^d4=d4=c2=c4-|=c4d4^d8=d8=c4^A4|=c4^A4=A4A12z8|A4=f4=f8=f8=f4=f4-|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+=f4g4=f4^d4=d4d4=f4g2^d2-|^d12-^d2=d2=c2d4=c4z6|z8^d2=f2g6^a2=a4g4=f2a2-|a4g2=f2^d4=d2d2^d4=d2d2d2z6|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+A2A2d4d2d6^d2=d2d8A2^A2-|^A2=A4G2A4^A2^A6z12|z8=c4=c6=c2^d4=c2=c2^A2^A2|^A4G2^A2=A2^A2=A2=c4^A2=A6z6|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+d2^d2=f4=f2a4a2a2a2a4=f2=f2^d4|d2d2^d4=f2^d2^d2z16z2|z8=f4^d8g4=f4^d4|d4=c4d4=c4^A4^A4d8|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+=c4=c4^A4=A8z12|=F4^D8=C8^D8=C4|D4=C4^A,4^A,4=C4D2^D4=F4^D2-|^D2=D16z12z2|
+V: Ins
+Z|Z|Z|Z|
+% outro
+V: Vocal
+z16=f4^d8g4|=f4^d4=d4=c4d4=c4^A4^A4|d8=c4=c4^A4=A8z4|=F4^D8=C8^D8=C4|
+V: Ins
+Z|Z|Z|Z|
+% outro
+V: Vocal
+D4=C4^A,4^A,4=C4D2^D4=F4^D2-|^D2=D16z12z2|Z|Z|
+V: Ins
+Z|Z|=F4^D4=F4^D4=D4=C4D8-|D24z8|
+% outro
+V: Vocal
+Z|
+V: Ins
+Z|
