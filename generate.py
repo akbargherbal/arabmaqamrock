@@ -115,8 +115,9 @@ Everything lands in out/<YYYYMMDD-HHMMSS>_<label>/:
     <name>_<seed>.wav / .log / _time.txt / _gpu.csv   (run_one.sh outputs)
     <name>_<seed>.json       per-track sidecar (DECISIONS.md sidecar policy)
 
-Re-running with the same --out-dir resumes: tracks whose WAV exists and whose
-_time.txt says "Exit status: 0" are skipped, and the seeds from the existing
+Re-running with the same --out-dir resumes: tracks whose WAV exists (or whose
+MP3 exists in an MP3-only folder restored from backup) and whose _time.txt says
+"Exit status: 0" are skipped, and the seeds from the existing
 batch_manifest.json are reused; --force regenerates anyway. A skipped track whose
 ABC score (or cot mode) changed since it rendered is a hard error, not a skip:
 the filename carries no score id, so resuming would silently overwrite a take
@@ -1377,7 +1378,8 @@ def check_resume_scores(run_dir: Path, songs: list[Song], force: bool = False) -
         if seed is None or song is None:
             continue
         wav = run_dir / f"{name}_{seed}.wav"
-        if not _succeeded(wav, run_dir / f"{name}_{seed}_time.txt"):
+        mp3 = run_dir / f"{name}_{seed}.mp3"
+        if not _succeeded(wav, run_dir / f"{name}_{seed}_time.txt", mp3):
             continue
         old_abc = rec.get("abc_sha256")
         new_abc = _abc_text_sha(song.abc_text)
@@ -1616,11 +1618,19 @@ def subprocess_runner(cmd: list[str], env: dict, log_fh: TextIO) -> int:
     return proc.wait()
 
 
-def _succeeded(wav: Path, time_file: Path) -> bool:
+def _succeeded(wav: Path, time_file: Path, mp3: Path | None = None) -> bool:
+    """True if a take finished: WAV present, or restored MP3-only take + exit 0."""
+    audio = wav
     try:
-        if wav.stat().st_size <= 0:
-            return False
+        finished = audio.stat().st_size > 0
     except OSError:
+        finished = False
+    if not finished and mp3 is not None:
+        try:
+            finished = mp3.stat().st_size > 0
+        except OSError:
+            finished = False
+    if not finished:
         return False
     try:
         return "Exit status: 0" in time_file.read_text(encoding="utf-8", errors="replace")
@@ -1747,11 +1757,12 @@ def run_batch(run_dir: Path, tracks: list[Track], prompt_info: dict, fp: dict,
             ar = t.lora_ar or lora_ar
             nar = t.lora_nar or lora_nar
             wav = run_dir / f"{t.name}_{t.seed}.wav"
+            mp3 = run_dir / f"{t.name}_{t.seed}.mp3"
             time_file = run_dir / f"{t.name}_{t.seed}_time.txt"
             log_file = run_dir / f"{t.name}_{t.seed}.log"
             sidecar = run_dir / f"{t.name}_{t.seed}.json"
 
-            if not force and _succeeded(wav, time_file):
+            if not force and _succeeded(wav, time_file, mp3):
                 print(f"[{t.idx}/{total}] skip {t.name} take={t.take} seed={t.seed} "
                       f"(already succeeded; --force to redo)")
                 results.append(Result(t, "skipped"))
