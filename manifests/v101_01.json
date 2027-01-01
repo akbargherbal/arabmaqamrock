@@ -1,0 +1,43 @@
+{
+  "base_dir": "..",
+  "scores": {
+    "hijaz_01": "scores/lahn/v101_01/hijaz_01.abc",
+    "hijaz_02": "scores/lahn/v101_01/hijaz_02.abc",
+    "hijaz_03": "scores/lahn/v101_01/hijaz_03.abc"
+  },
+
+  "defaults": {
+    "repeat": 2,
+    "lora": "a015",
+    "cot": "melody",
+    "quantile": 0.95,
+    "guidance_scale": 1.5,
+    "lora_ar_scale": 0.75,
+    "lora_nar_scale": 1.0,
+    "trigger": true,
+
+    "style": "arabmaqamrock, classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Hijaz, Phrygian Dominant, mood: \"longing, nostalgic, elegiac, sorrowful\"",
+    "lyrics": "///***///\n[Intro | single clean guitar | close-mic'd, plate reverb, short decay]\nأَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً\nبِجَنْبِ الْغَضَى أُزْجِي الْقِلَاصَ النَّوَاجِيَا...\n\n[Verse 1 | mournful resonant vocals | clean acoustic guitar and sparse bass]\nأَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً\nبِجَنْبِ الْغَضَى أُزْجِي الْقِلَاصَ النَّوَاجِيَا...\nفَلَيْتَ الْغَضَى لَمْ يَقْطَعِ الرَّكْبُ عَرْضَهُ\nوَلَيْتَ الْغَضَى مَاشَى الرِّكَابَ لَيَالِيَا...\nلَقَدْ كَانَ فِي أَهْلِ الْغَضَى لَوْ دَنَا الْغَضَى\nمَزَارٌ وَلَكِنَّ الْغَضَى لَيْسَ دَانِيَا...\nفَيَا زَيْدُ عَلِّلْنِي بِمَنْ يَسْكُنُ الْغَضَى\nوَإِنْ لَمْ يَكُنْ يَا زَيْدُ إِلَّا أَمَانِيَا...\nأُحِبُّ الْغَضَى وَالدِّمْثَ حُبًّا كَأَنَّمَا\nإِزَا ذَا الْغَضَى وَالدِّمْثِ أَهْلِي وَمَالِيَا...\n\n[Chorus | impassioned soaring vocals | full orchestral build and guitar swell — Hijaz]\nأَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً\nبِجَنْبِ الْغَضَى أُزْجِي الْقِلَاصَ النَّوَاجِيَا...\nفَلَيْتَ الْغَضَى لَمْ يَقْطَعِ الرَّكْبُ عَرْضَهُ\nوَلَيْتَ الْغَضَى مَاشَى الرِّكَابَ لَيَالِيَا...\n\n[Verse 2]\nأَلَمْ تَرَنِي بِعْتُ الضَّلَالَةَ بِالْهُدَى\nوَأَصْبَحْتُ فِي جَيْشِ ابْنِ عَفَّانَ غَازِيَا...\nدَعَانِي الْهَوَى مِنْ أَهْلِ أَوْدَ وَصُحْبَتِي\nبِذِي الطَّبَسَيْنِ فَالْتَفَتُّ وَرَائِيَا...\nأَجَبْتُ الْهَوَى لَمَّا دَعَانِي بِزَفْرَةٍ\nتَقَنَّعْتُ مِنْهَا أَنْ أُلَامَ رِدَائِيَا...\n\n[Chorus]\nأَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً\nبِجَنْبِ الْغَضَى أُزْجِي الْقِلَاصَ النَّوَاجِيَا...\nفَلَيْتَ الْغَضَى لَمْ يَقْطَعِ الرَّكْبُ عَرْضَهُ\nوَلَيْتَ الْغَضَى مَاشَى الرِّكَابَ لَيَالِيَا...\n\n[Outro | deep male vocals | clean electric guitar]\nأَجَبْتُ الْهَوَى لَمَّا دَعَانِي بِزَفْرَةٍ\nتَقَنَّعْتُ مِنْهَا أَنْ أُلَامَ رِدَائِيَا...\n[End]"
+  },
+  "loras": {
+    "a015": {
+      "ar": "loras/blend/a0.15/v3instr_a0.15_ar.safetensors",
+      "nar": "loras/blend/a0.15/v3instr_a0.15_nar.safetensors"
+    }
+  },
+  "songs": [
+    {
+      "name": "hijaz_01",
+      "score": "hijaz_01"
+    },
+    {
+      "name": "hijaz_02",
+      "score": "hijaz_02"
+    },
+
+    {
+      "name": "hijaz_03",
+      "score": "hijaz_03"
+    }
+  ]
+}
